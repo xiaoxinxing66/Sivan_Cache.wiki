@@ -1,5 +1,6 @@
-代码实现
-定义SivanCache接口，实现put方法
+## 代码实现
+### 定义SivanCache接口，实现put方法
+```java
 	@Override
     @SivanCacheInterceptor(aof = true, evict = true)
     public V put(K key, V value) {
@@ -28,8 +29,10 @@
         //3. 执行添加
         return map.put(key, value);
     }
-淘汰策略
+```java
+### 淘汰策略
 先实现一个简单的缓存淘汰策略
+```java
 package com.xin.cache.support.evict;
 
 import com.xin.cache.api.ISivanCache;
@@ -73,8 +76,10 @@ public class SivanCacheEvictFifo<K,V> extends AbstractSivanCacheEvict<K,V> {
     }
 
 }
+```java
 
-缓存引导类
+### 缓存引导类
+```java
 package com.xin.cache.bs;
 
 import com.github.houbb.heaven.util.common.ArgUtil;
@@ -263,8 +268,10 @@ public final class SivanCacheBs<K,V> {
     }
 
 }
+```java
 
-编写测试类
+### 编写测试类
+```java
     /**
      * 大小指定测试
      *  
@@ -283,3 +290,4 @@ public final class SivanCacheBs<K,V> {
         Assert.assertEquals(2, cache.size());
         System.out.println(cache.keySet());
     }
+```java
