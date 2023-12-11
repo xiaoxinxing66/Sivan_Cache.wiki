@@ -29,7 +29,7 @@
         //3. 执行添加
         return map.put(key, value);
     }
-```java
+```
 ### 淘汰策略
 先实现一个简单的缓存淘汰策略
 ```java
@@ -76,7 +76,7 @@ public class SivanCacheEvictFifo<K,V> extends AbstractSivanCacheEvict<K,V> {
     }
 
 }
-```java
+```
 
 ### 缓存引导类
 ```java
@@ -268,7 +268,7 @@ public final class SivanCacheBs<K,V> {
     }
 
 }
-```java
+```
 
 ### 编写测试类
 ```java
@@ -290,4 +290,4 @@ public final class SivanCacheBs<K,V> {
         Assert.assertEquals(2, cache.size());
         System.out.println(cache.keySet());
     }
-```java
+```
